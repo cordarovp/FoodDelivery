@@ -1,6 +1,6 @@
 @FoodDelivery_HostAddress = https://localhost:7015
 
-@id=14
+@id=1
 #FOODS----------------------------------------
 
 GET {{FoodDelivery_HostAddress}}/api/foods
@@ -15,7 +15,7 @@ POST {{FoodDelivery_HostAddress}}/api/foods
 Content-Type: application/json
 
 {
-  "name": "pilav",
+  "name": "NewFood",
   "price": 99.99
 }
 
@@ -25,9 +25,8 @@ PUT {{FoodDelivery_HostAddress}}/api/foods/{{id}}
 Content-Type: application/json
 
 {
-  "id":9,
-  "name": "hrana",
-  "price": 559.99
+  "name": "UpdatedFood",
+  "price": 199.99
 }
 
 ###
@@ -61,8 +60,8 @@ PUT {{FoodDelivery_HostAddress}}/api/restaurants/{{id}}
 Content-Type: application/json
 
 {
-  "geolat": 1000,
-  "geolon": 5000
+  "geolat": 2,
+  "geolon": 2
 }
 
 ###
@@ -85,12 +84,12 @@ POST {{FoodDelivery_HostAddress}}/api/users
 Content-Type: application/json
 
 {
-  "firstname": "Dusan",
-  "lastname": "Duskovic",
+  "firstname": "NewName",
+  "lastname": "NewLastname",
   "geolat": 1,
   "geolon": 1,
-  "username": "Dusko",
-  "password": "Dusan123"
+  "username": "NewUsername",
+  "password": "NewPassword"
 }
 
 ###
@@ -99,12 +98,12 @@ PUT {{FoodDelivery_HostAddress}}/api/users/{{id}}
 Content-Type: application/json
 
 {
-  "firstname": "Milos",
-  "lastname": "Milosevic",
+  "firstname": "UpdatedName",
+  "lastname": "UpdatedLastname",
   "geolat": 1,
   "geolon": 1,
-  "username": "Mica",
-  "password": "Mica123"
+  "username": "UpdatedUsername",
+  "password": "UpdatedPassword"
 }
 
 ###
@@ -113,4 +112,26 @@ DELETE {{FoodDelivery_HostAddress}}/api/users/{{id}}
 
 ###
 
+#ORDER----------------------------------------
 
+GET {{FoodDelivery_HostAddress}}/api/orders
+
+###
+
+GET {{FoodDelivery_HostAddress}}/api/orders/{{id}}
+
+###
+
+POST {{FoodDelivery_HostAddress}}/api/orders
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "foodId": 1
+}
+
+###
+
+DELETE {{FoodDelivery_HostAddress}}/api/users/{{id}}
+
+###
