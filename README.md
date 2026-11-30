@@ -24,6 +24,70 @@ The database consists of the following 5 entities:
 * Order - Customer orders; Contains a date and time when it was Created and Delivered (Also contains relationship id's and references for User's, Restaurant's and Food's).
 * Review - Food reviews; Contains a Rating value (From 1 to 5), a Comment section (That cannot excede more that 300 characters) and a Created data and time (Also contains relationship id's and references or User and Food).
 
+Mermaid Diagram:
+
+```mermaid
+erDiagram
+    USER ||--o{ ORDER : places
+    USER ||--o{ REVIEW : writes
+    RESTAURANT |o--o{ ORDER : fulfills
+    FOOD ||--o{ ORDER : "included in"
+    FOOD ||--o{ REVIEW : receives
+
+    USER {
+        int Id PK
+        string FirstName "Required, max 60"
+        string LastName "Required, max 60"
+        double GeoLat
+        double GeoLon
+        string Username "Required, 5-70 chars"
+        string Password "Required"
+        bool IsAdmin
+        bool IsDeleted
+        datetime DeletedAt "Nullable"
+    }
+
+    RESTAURANT {
+        int Id PK
+        double GeoLat "Required"
+        double GeoLon "Required"
+        datetime LatestOrderTime "Nullable"
+        byte_array RowVersion "Concurrency Token"
+        bool IsDeleted
+        datetime DeletedAt "Nullable"
+    }
+
+    FOOD {
+        int Id PK
+        string Name "Required, max 100"
+        decimal Price "Required, 14-2"
+        bool IsDeleted
+        datetime DeletedAt "Nullable"
+    }
+
+    ORDER {
+        int Id PK
+        datetime CreatedAt
+        datetime DeliveredAt "Nullable"
+        int UserId FK
+        int RestaurantId FK "Nullable"
+        int FoodId FK
+        bool IsDeleted
+        datetime DeletedAt "Nullable"
+    }
+
+    REVIEW {
+        int Id PK
+        int Rating "Required, 1-5"
+        string Comment "Required, max 300"
+        datetime CreatedAt
+        int UserId FK
+        int FoodId FK
+        bool IsDeleted
+        datetime DeletedAt "Nullable"
+    }
+```
+
 
 ---
 
