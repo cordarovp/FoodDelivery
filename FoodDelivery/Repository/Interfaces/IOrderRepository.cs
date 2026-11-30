@@ -6,5 +6,6 @@ namespace FoodDelivery.Repository.Interfaces
     {
         Task<IEnumerable<Order>> GetAllWithDetails();
         Task<Order?> GetByIdWithDetails(int id);
+        Task<Order?> GetByUserAndFood(int userId, int foodId);
     }
 }

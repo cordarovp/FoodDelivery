@@ -32,5 +32,13 @@ namespace FoodDelivery.Repository
                 .Where(o => !o.IsDeleted)
                 .FirstOrDefaultAsync(o => o.Id == id);
         }
+
+        public async Task<Order?> GetByUserAndFood(int userId, int foodId)
+        {
+            return await _dbSet.AsNoTracking()
+                .IgnoreQueryFilters()
+                .Where(o => !o.IsDeleted)
+                .FirstOrDefaultAsync(o => o.UserId == userId && o.FoodId == foodId);
+        }
     }
 }

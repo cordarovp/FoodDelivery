@@ -13,13 +13,15 @@ namespace FoodDelivery.Service
     {
         private readonly IReviewRepository _repository;
         private readonly IUserRepository _userRepository;
-        private readonly IRepository<int, Food> _foodRepository;
+        private readonly IFoodRepository _foodRepository;
+        private readonly IOrderRepository _orderRepository;
 
-        public ReviewService(IReviewRepository repository, IUserRepository userRepository, IRepository<int, Food> foodRepository)
+        public ReviewService(IReviewRepository repository, IUserRepository userRepository, IFoodRepository foodRepository, IOrderRepository orderRepository)
         {
             _repository = repository;
             _userRepository = userRepository;
             _foodRepository = foodRepository;
+            _orderRepository = orderRepository;
         }
 
         public async Task<IEnumerable<ResponseReviewDTO>> GetReviewList()
@@ -51,6 +53,9 @@ namespace FoodDelivery.Service
 
             var foundFood = await _foodRepository.GetById(requestReview.FoodId);
             if (foundFood == null) return Reply<ResponseReviewDTO>.Failure(ErrorCore.UnprocessableContent($"Food with id: '{requestReview.FoodId}' does not exist!"));
+            var userOrderedFood = await UserContainsFoodAsync(foundUser, foundFood);
+            //Status code check if valid for this situation
+            if (!userOrderedFood) return Reply<ResponseReviewDTO>.Failure(ErrorCore.NotFound($"User with id: {foundUser.Id} cannot review food that was never ordered!"));
 
             var review = MappingNewReview(requestReview.Rating, requestReview.Comment, foundUser.Id, foundFood.Id);
             await _repository.Add(review);
@@ -122,6 +127,13 @@ namespace FoodDelivery.Service
                 Comment = comment
             };
             return review;
+        }
+
+        private async Task<bool> UserContainsFoodAsync(User user, Food food)
+        {
+            var success = await _orderRepository.GetByUserAndFood(user.Id, food.Id);
+            if (success == null) return false;
+            else return true;
         }
     }
 }
