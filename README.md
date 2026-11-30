@@ -22,8 +22,7 @@ The database consists of the following 5 entities:
 * Restaurant - Registered restaurants; Contain Geographical latitude and longitude (Also contain relationship collection for Orders and Time period when the last order was made).
 * Food - Food items available for ordering; Contain Name of the Food, Food Price that must not be set to a negative value (Also contains relationship collection for Reviews).
 * Order - Customer orders; Contains a date and time when it was Created and Delivered (Also contains relationship id's and references for User's, Restaurant's and Food's).
-(Currently only in branch feature/review)
-* Review - Food reviews; Contains a Rating value (From 1 to 5), a Comment section (That cannot excede more that 300 characters) and a Created data and time (Also contains relationship id's and references or User and Food).
+* (Currently only in branch feature/review) Review - Food reviews; Contains a Rating value (From 1 to 5), a Comment section (That cannot excede more that 300 characters) and a Created data and time (Also contains relationship id's and references or User and Food).
 
 Mermaid Diagram:
 
