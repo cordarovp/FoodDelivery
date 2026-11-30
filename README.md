@@ -18,10 +18,11 @@ The application follows a 3-layer architecture to enforce separation of responsi
 ## Data Model & Relationships
 
 The database consists of the following 5 entities:
-* User - System users; Contain First and Last name, Geographical latitude and longitude, unique Username and Password and setting for admin rights (Also contains relatioship collections for Orders and Reviews).
+* User - System users; Contain First and Last name, Geographical latitude and longitude, unique Username and Password and setting for admin rights (Also contains relationship collections for Orders and Reviews).
 * Restaurant - Registered restaurants; Contain Geographical latitude and longitude (Also contain relationship collection for Orders and Time period when the last order was made).
 * Food - Food items available for ordering; Contain Name of the Food, Food Price that must not be set to a negative value (Also contains relationship collection for Reviews).
 * Order - Customer orders; Contains a date and time when it was Created and Delivered (Also contains relationship id's and references for User's, Restaurant's and Food's).
+(Currently only in branch feature/review)
 * Review - Food reviews; Contains a Rating value (From 1 to 5), a Comment section (That cannot excede more that 300 characters) and a Created data and time (Also contains relationship id's and references or User and Food).
 
 Mermaid Diagram:
@@ -110,13 +111,13 @@ If you are not in development enviroment. Please run 'dotnet ef database drop --
 ### Configuration
 Delivery wait time (in minutes) is configured per enviroment:
 * 'appsetting.Development.json': Is set to '0.25' (15 seconds) for fast local testing.
-* 'appsetting.json': Is seto to '15' (15 minutes).
+* 'appsetting.json': Is set to '15' (15 minutes).
 
 
 ### Running the Application
 1. Navigate to the project directory.
 2. Run the application via 'dotnet run' or Visual Studio 'F5' shortcut to run with Debugging ('CTRL + F5' without Debugging).
-3. Open Swagger in browser (For local is set to 'https://localhost:7015' in launchSettings.json). 
+3. Open Swagger in browser (For local it is set to 'https://localhost:7015' in launchSettings.json). 
 
 
 ## Project checklist:
